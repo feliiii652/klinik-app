@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang di Klinik App</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css"> 
+
+    <style>
+        /* CSS Tambahan agar lebih menarik */
+        .gradient-background {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #007bff 0%, #00d2ff 100%); /* Warna biru muda cerah */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            max-width: 450px;
+            width: 90%;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+        .login-card h2 {
+            color: #007bff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-background">
+        <div class="card login-card">
+            <div class="card-body text-center">
+                <h2>Selamat Datang! 👋</h2>
+                <p class="text-muted mb-4">Sistem Informasi Manajemen Klinik</p>
+                
+                <div class="my-4">
+                    <p class="lead">Siap untuk memulai hari Anda?</p>
+                </div>
+
+                <a href="dashboard.html" class="btn btn-success btn-lg w-100 shadow-sm">
+                    <i class="bi bi-box-arrow-in-right"></i> Masuk ke Dashboard
+                </a>
+                <p class="mt-3 text-sm">Akses Cepat untuk Staff dan Dokter.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

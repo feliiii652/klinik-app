@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Antrian Pasien</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body class="bg-light">
+    <header class="bg-primary text-white p-3 shadow-sm">
+        <h1 class="h3 mb-0 text-center">Antrian dan Pendaftaran Pasien</h1>
+    </header>
+    
+    <div class="container-fluid bg-white shadow-sm p-3 mb-4 sticky-top">
+        <nav class="nav justify-content-center">
+            <a href="dashboard.html" class="btn btn-outline-primary mx-2">Dashboard Utama</a>
+            <a href="patient.html" class="btn btn-outline-primary mx-2 active">Antrian Pasien</a>
+            <a href="appointment.html" class="btn btn-outline-primary mx-2">Janji Temu</a>
+            <a href="doctor.html" class="btn btn-outline-primary mx-2">Manajemen Dokter</a>
+            <a href="medicine.html" class="btn btn-outline-primary mx-2">Stok Obat</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <div class="row">
+            
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">➕ Pendaftaran Pasien Baru</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="patientForm">
+                            <div class="mb-3">
+                                <label for="newPatientName" class="form-label">Nama Pasien</label>
+                                <input type="text" class="form-control" id="newPatientName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="patientComplaint" class="form-label">Keluhan Singkat</label>
+                                <textarea class="form-control" id="patientComplaint" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Tambah ke Antrian</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Daftar Antrian Hari Ini</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="searchPatient" placeholder="Cari Pasien berdasarkan Nama atau ID..." onkeyup="filterPatients()">
+                        </div>
+
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Pasien</th>
+                                    <th>Waktu Check-In</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientListBody">
+                                </tbody>
+                        </table>
+                        
+                        <nav id="paginationControls" aria-label="Antrian navigation">
+                            <ul class="pagination justify-content-center">
+                                </ul>
+                        </nav>
+                        
+                        <p class="text-muted mt-3 text-center">Antrian diperbarui secara otomatis setiap 10 detik.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <div class="modal fade" id="patientDetailModal" tabindex="-1" aria-labelledby="patientDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="patientDetailModalLabel">Detail Pasien - ID <span id="modalPatientId"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Nama:</strong> <span id="modalPatientName"></span></p>
+                    <p><strong>Status:</strong> <span id="modalPatientStatus" class="badge bg-info"></span></p>
+                    <p><strong>Waktu Check-In:</strong> <span id="modalPatientCheckIn"></span></p>
+                    <hr>
+                    <h6>Keluhan Utama:</h6>
+                    <p id="modalPatientComplaint"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/patient.app.js"></script>
+</body>
+</html>

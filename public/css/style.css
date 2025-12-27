@@ -1,0 +1,89 @@
+/* ==================================== */
+/* 1. RESET DAN FONT DASAR */
+/* ==================================== */
+body {
+    /* Menggunakan font Bootstrap default atau fallback sistem */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Warna latar belakang ringan Bootstrap */
+    color: #343a40; /* Warna teks gelap */
+    line-height: 1.6;
+}
+
+/* ==================================== */
+/* 2. HEADER DAN NAVIGASI (Membantu Bootstrap) */
+/* ==================================== */
+header h1 {
+    /* Memastikan header utama di setiap halaman memiliki padding dan margin yang benar */
+    padding: 10px 0;
+    font-weight: 600;
+}
+
+/* Kustomisasi Navigasi Utama */
+.main-nav .btn {
+    /* Memberi sedikit jarak antar tombol navigasi agar tidak terlalu rapat */
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Navigasi yang aktif */
+.main-nav .btn.active {
+    /* Style saat tombol aktif, misal: warna tombol lebih gelap */
+    background-color: #0056b3 !important; 
+    border-color: #0056b3 !important;
+}
+
+/* ==================================== */
+/* 3. KARTU DAN SHADOW */
+/* ==================================== */
+.card {
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important; /* Menaikkan shadow saat hover */
+}
+
+/* ==================================== */
+/* 4. WIDGET DASHBOARD SPESIFIK */
+/* ==================================== */
+
+/* Menambahkan style khusus pada tombol aksi cepat (Quick Actions) */
+.quick-actions .btn {
+    min-height: 50px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* WIDGET ANTRIAN DOKTER */
+#antrian-dokter-container .border.rounded {
+    background-color: #ffffff;
+    border-left: 5px solid #007bff; /* Garis biru di kiri untuk menonjolkan */
+    height: 100%; /* Memastikan tinggi seragam */
+}
+/* Style untuk badge status agar lebih tegas */
+.badge {
+    padding: 0.6em 0.9em;
+    font-size: 0.85em;
+    font-weight: 700;
+}
+
+
+/* ==================================== */
+/* 5. TABEL DAN KONDISI STOK/ANTRIAN */
+/* ==================================== */
+
+/* Custom style untuk baris tabel yang stoknya kritis (contoh di medicine.html) */
+.table-warning td {
+    background-color: #fff3cd !important;
+}
+.table-danger td {
+    background-color: #f8d7da !important;
+}
+
+/* Memastikan input pencarian di laporan terlihat bagus */
+#searchHistory, #searchPatient {
+    border-radius: 50px;
+    padding-left: 20px;
+}
